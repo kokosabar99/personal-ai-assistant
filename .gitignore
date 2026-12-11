@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Native configuration and signing files (supply your own Firebase registrations)
+mobile-config/google-services.json
+mobile-config/GoogleService-Info.plist
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+android/.gradle/
+android/local.properties
+android/app/build/
+ios/App/Pods/

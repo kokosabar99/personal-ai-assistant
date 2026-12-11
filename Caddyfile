@@ -1,0 +1,3 @@
+{$ASSISTANT_DOMAIN} {
+    reverse_proxy assistant:3000
+}

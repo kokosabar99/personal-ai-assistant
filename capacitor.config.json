@@ -1,0 +1,8 @@
+{
+  "appId": "com.personalai.assistant",
+  "appName": "Personal AI Assistant",
+  "webDir": "dist",
+  "backgroundColor": "#040711",
+  "server": { "hostname": "localhost", "androidScheme": "https", "iosScheme": "capacitor", "cleartext": false },
+  "plugins": { "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] } }
+}

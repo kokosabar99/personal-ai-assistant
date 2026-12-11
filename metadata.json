@@ -1,0 +1,6 @@
+{
+  "name": "PERSONAL AI ASSISTANT",
+  "description": "Your Smart Digital Secretary — 24/7 AI Executive Desk with voice & chat assistant, unified inbox, social integrations, smart notifications, AI voice call reminders, calendar & tasks, automations, memory, and daily reports.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,262 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User workspace preferences and assistant configuration without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "assistantName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "preferredCallName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "assistantOnline": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["id", "en"] },
+        "voiceName": { "type": "string", "enum": ["Kore", "Puck", "Charon", "Fenrir", "Zephyr"] },
+        "quietHoursEnabled": { "type": "boolean" },
+        "quietHoursStart": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "maxLength": 5 },
+        "quietHoursEnd": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$", "maxLength": 5 },
+        "vipContacts": { "type": "array", "description": "Up to 25 VIP contact names or handles." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "assistantOnline", "language", "voiceName", "quietHoursEnabled", "quietHoursStart", "quietHoursEnd", "vipContacts", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document containing email and phone number for AI Voice Call reminders.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phoneNumber", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Conversation turn between the user and the AI Personal Assistant.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "language": { "type": "string", "enum": ["id", "en"] },
+        "actionSummary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "content", "language", "createdAt"]
+    },
+    "PlatformIntegration": {
+      "title": "PlatformIntegration",
+      "description": "User permission settings and connection metadata for a communication platform (never stores raw passwords).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["whatsapp", "messenger", "facebook", "instagram", "tiktok", "x_twitter", "threads", "youtube", "linkedin", "telegram", "line", "wechat", "discord", "slack", "teams", "gmail", "outlook", "custom_api"] },
+        "status": { "type": "string", "enum": ["connected", "configured", "disconnected"] },
+        "accountLabel": { "type": "string", "maxLength": 120 },
+        "allowRead": { "type": "boolean" },
+        "allowSummarize": { "type": "boolean" },
+        "allowDraftReply": { "type": "boolean" },
+        "allowSendWithConfirm": { "type": "boolean" },
+        "webhookEndpoint": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "platform", "status", "accountLabel", "allowRead", "allowSummarize", "allowDraftReply", "allowSendWithConfirm", "updatedAt"]
+    },
+    "InboxMessage": {
+      "title": "InboxMessage",
+      "description": "Message synced from a permitted integration or webhook into the Unified Inbox.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "enum": ["whatsapp", "messenger", "facebook", "instagram", "tiktok", "x_twitter", "threads", "youtube", "linkedin", "telegram", "line", "wechat", "discord", "slack", "teams", "gmail", "outlook", "custom_api"] },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "senderHandle": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 240 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent", "action_required"] },
+        "isUnread": { "type": "boolean" },
+        "needsReply": { "type": "boolean" },
+        "isVip": { "type": "boolean" },
+        "aiSummary": { "type": "string", "maxLength": 1000 },
+        "suggestedReply": { "type": "string", "maxLength": 3000 },
+        "externalId": { "type": "string", "maxLength": 200 },
+        "receivedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "platform", "senderName", "senderHandle", "subject", "body", "priority", "isUnread", "needsReply", "isVip", "receivedAt", "createdAt", "updatedAt"]
+    },
+    "SmartNotification": {
+      "title": "SmartNotification",
+      "description": "AI-triaged notification alert for urgent messages, upcoming meetings, or overdue tasks.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent", "action_required"] },
+        "sourcePlatform": { "type": "string", "maxLength": 40 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "summary", "priority", "sourcePlatform", "isRead", "createdAt", "updatedAt"]
+    },
+    "AiCallReminder": {
+      "title": "AiCallReminder",
+      "description": "Smart AI Call voice reminder schedule, recurrence, and call log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "scheduledAt": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "recurrence": { "type": "string", "enum": ["once", "daily", "weekly", "monthly"] },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent"] },
+        "phoneNumber": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["scheduled", "ringing", "snoozed", "completed", "missed"] },
+        "transcript": { "type": "string", "maxLength": 4000 },
+        "callSid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "scheduledAt", "recurrence", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "ScheduleEvent": {
+      "title": "ScheduleEvent",
+      "description": "Calendar meeting or daily/weekly/monthly agenda entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "startTime": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "endTime": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 200 },
+        "attendees": { "type": "array", "description": "Up to 20 attendee names or emails." },
+        "reminderMinutes": { "type": "number" },
+        "source": { "type": "string", "enum": ["local", "google_calendar"] },
+        "googleEventId": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "startTime", "endTime", "reminderMinutes", "source", "createdAt", "updatedAt"]
+    },
+    "TaskItem": {
+      "title": "TaskItem",
+      "description": "Personal task, deadline, or private note item.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 3000 },
+        "dueDate": { "type": "string", "maxLength": 64 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "urgent"] },
+        "category": { "type": "string", "enum": ["task", "deadline", "note"] },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "priority", "category", "status", "createdAt", "updatedAt"]
+    },
+    "AutomationRule": {
+      "title": "AutomationRule",
+      "description": "Configurable ON/OFF automation rule for notifications, digests, and follow-ups.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "triggerType": { "type": "string", "enum": ["vip_message", "urgent_keyword", "morning_brief", "evening_report", "meeting_reminder", "unreplied_followup"] },
+        "conditionText": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "actionText": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "scheduleTime": { "type": "string", "maxLength": 16 },
+        "enabled": { "type": "boolean" },
+        "runCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "triggerType", "conditionText", "actionText", "enabled", "runCount", "createdAt", "updatedAt"]
+    },
+    "SmartMemory": {
+      "title": "SmartMemory",
+      "description": "User-permitted persistent memory entry for preferences, contacts, plans, and routines.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["preference", "routine", "contact", "work", "note", "goal"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "importance": { "type": "string", "enum": ["normal", "high"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "title", "content", "importance", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and permission activity log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "action", "target", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User workspace profile and assistant settings."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII document (info) isolated from general profile reads."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "AI Assistant conversation history."
+    },
+    "/users/{userId}/integrations/{platformId}": {
+      "schema": { "$ref": "#/entities/PlatformIntegration" },
+      "description": "Social media & messaging platform connection permissions."
+    },
+    "/users/{userId}/inboxMessages/{msgId}": {
+      "schema": { "$ref": "#/entities/InboxMessage" },
+      "description": "Unified inbox messages from permitted channels."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/SmartNotification" },
+      "description": "Smart AI notification queue."
+    },
+    "/users/{userId}/callReminders/{callId}": {
+      "schema": { "$ref": "#/entities/AiCallReminder" },
+      "description": "Smart AI voice call reminders and call transcripts."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/ScheduleEvent" },
+      "description": "User calendar events and agenda items."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/TaskItem" },
+      "description": "User tasks, deadlines, and notes."
+    },
+    "/users/{userId}/automations/{ruleId}": {
+      "schema": { "$ref": "#/entities/AutomationRule" },
+      "description": "Automated secretary workflow rules."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/SmartMemory" },
+      "description": "User-approved AI Smart Memory records."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable security audit trail."
+    }
+  }
+}
